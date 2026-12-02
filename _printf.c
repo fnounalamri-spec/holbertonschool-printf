@@ -47,6 +47,8 @@ int print_conversion(char spec, va_list args)
 		return (_putchar((char)va_arg(args, int)));
 	if (spec == 's')
 		return (print_string(va_arg(args, char *)));
+	if (spec == 'd' || spec == 'i')
+		return (print_number(va_arg(args, int)));
 	if (spec == '%')
 		return (_putchar('%'));
 
@@ -58,7 +60,7 @@ int print_conversion(char spec, va_list args)
 
 /**
  * _printf - produces output according to a format
- * @format: the format string (supports %c, %s and %%)
+ * @format: the format string (supports %c, %s, %d, %i and %%)
  *
  * Return: the number of characters printed (excluding the null byte),
  * or -1 on error

@@ -26,6 +26,9 @@ The argument is converted to a character and printed.
 .B s
 The argument must be a pointer to a string. The string is printed up to, but not including, the terminating null byte. If the pointer is NULL, "(null)" is printed.
 .TP
+.B d, i
+The int argument is converted to signed decimal notation and printed.
+.TP
 .B %
 A
 .B %

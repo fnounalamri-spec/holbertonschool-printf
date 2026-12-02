@@ -20,6 +20,7 @@ It returns the number of characters printed (excluding the null byte used to end
 |-----------|-------------|
 | `%c` | prints a single character |
 | `%s` | prints a string (`(null)` is printed for a NULL pointer) |
+| `%d`, `%i` | prints a signed decimal integer |
 | `%%` | prints a percent sign |
 
 An unknown specifier is printed as it is (the `%` followed by the character).
@@ -32,6 +33,7 @@ Flags, field width, precision and length modifiers are not handled.
 |------|-------------|
 | `main.h` | header file with the includes and prototypes |
 | `_printf.c` | `_printf` and its helper functions |
+| `print_number.c` | prints an integer (used for `%d` and `%i`) |
 | `man_3_printf` | manual page for `_printf` |
 | `AUTHORS` | list of contributors |
 
