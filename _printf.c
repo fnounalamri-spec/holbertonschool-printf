@@ -6,7 +6,9 @@ int _printf(const char *format, ...)
 {
 	va_list args;
 	int i = 0, j, count = 0;
-	char c, *s;
+	char c, *s, buf[10];
+	int n, k;
+	unsigned int num;
 
 	if (format == NULL)
 		return (-1);
@@ -41,7 +43,29 @@ int _printf(const char *format, ...)
 				break;
 			case 'd':
 			case 'i':
-				count += print_number(va_arg(args, int));
+				n = va_arg(args, int);
+				if (n < 0)
+				{
+					write(1, "-", 1);
+					count++;
+					num = -(unsigned int)n;
+				}
+				else
+					num = n;
+				k = 0;
+				if (num == 0)
+					buf[k++] = '0';
+				while (num > 0)
+				{
+					buf[k++] = '0' + num % 10;
+					num /= 10;
+				}
+				while (k > 0)
+				{
+					k--;
+					write(1, &buf[k], 1);
+					count++;
+				}
 				break;
 			case '%':
 				write(1, "%", 1);
